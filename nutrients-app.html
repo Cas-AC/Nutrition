@@ -15,7 +15,6 @@ h1{font-size:32px;line-height:1.05;font-weight:900;margin:0}
 h2{font-size:19px;font-weight:900;margin:28px 0 10px}
 p{margin:0}small,.dim{color:var(--dim)}small{font-size:14px}
 .stage{height:100%;display:flex;justify-content:center;align-items:center;gap:56px}
-.phone::before{content:'';position:absolute;inset:0 0 auto;height:env(safe-area-inset-top);background:linear-gradient(#000 82%,transparent);z-index:3;pointer-events:none}
 .phone{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
 main{flex:1;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 28px max(18px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch}
 aside{display:none;width:364px}
@@ -48,10 +47,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .bar{height:9px;border-radius:9px;background:var(--up);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--c)}
 .gap{display:grid;grid-template-columns:104px 1fr 92px;gap:12px;align-items:center;width:100%}
 .gap b{font-weight:800}.gap>span:last-child{text-align:right}
-.big2{font-size:26px;margin:36px 0 16px}.eaten{margin:0 0 26px}.eaten .meal{margin:0 2px 10px}.eaten h3{font-size:20px;font-weight:900;line-height:1.2;margin:0}.eaten .meal span{color:var(--dim);font-size:14px}.eaten .meal b{color:var(--min);font-weight:900;font-size:15px}
-.box{background:var(--card);border-radius:20px;overflow:hidden}
-.item{display:flex;align-items:center;gap:14px;width:100%;padding:11px 14px;border-bottom:1px solid #2b2e31}.box .item:last-child{border-bottom:0}
-.item b{display:block;font-weight:800;line-height:1.25}.box .item b{font-size:17px}.pic{width:48px;height:48px;border-radius:14px;background:#26292c;display:grid;place-items:center;font-size:27px;line-height:1;flex:none}.what{flex:1}.what small{display:block;margin-top:3px;font-size:15px}.what em{font-style:normal;color:var(--min);font-weight:800}.what i{font-style:normal}.go{color:#6d7276;font-size:24px;line-height:1}
+.meal{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 4px;font-weight:900}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:9px 0;border-bottom:1px solid var(--card)}
+.item b{display:block;font-weight:800;line-height:1.25}.item .r{white-space:nowrap}
 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:#0b0c0d;padding:6px 6px max(10px,env(safe-area-inset-bottom))}
 nav button{display:grid;justify-items:center;gap:1px;font-size:13px;font-weight:700;color:var(--dim)}
 nav button[aria-current=page]{color:var(--ink)}
@@ -2580,21 +2578,8 @@ const bar=(p,c,cls='')=>`<div class="${cls}"><div class="bar" style="--c:${c}"><
 const quad=(n,w)=>[[2,'Carbs'],[1,'Protein'],[3,'Fat'],['w','Water']].map(([i,l])=>{const W=i==='w',h=W?n.water:n[i],t=W?waterT():tgt(i),d=t-h,c=W?'var(--water)':col(i),u=W?'ml':'g';
  return`<div>${ring(h/t,c,w,`<b>${fmt(Math.abs(d))}</b>`)}${w>11?`<small>${l} ${u}</small>`:`<p>${l}</p><small>${u} ${d<0?'over':'left'}</small>`}</div>`}).join('');
 const widget=()=>{const n=sum(day(ago(0))),d=tgt(0)-n[0];return`<div class="widget"><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800"><span>${fmt(Math.abs(d))} kcal ${d<0?'over':'left'}</span><span style="width:18px;height:18px;display:grid">${I(IC.mic).replace('class="i"','class="i" style="width:18px;height:18px"')}</span></div><div class="four">${quad(n,12)}</div><div class="gs">${gaps(n).slice(0,3).map(([i,p])=>`<div><span>${N[i][0].replace(/ B\d+$| EPA.*/,'')}<em style="font-style:normal">${Math.round(p*100)}%</em></span>${bar(p,col(i))}</div>`).join('')}</div></div>`};
-// a picture for every food: first by name, then by food group
-const PIC=[['💧',/^water\b|mineral water/],['☕',/coffee|espresso|cappuc|latte/],['🍵',/\btea\b/],['🍺',/beer/],['🍷',/wine/],['🧃',/juice/],['🍫',/chocolate (?!milk)|chocolate$/],['🥤',/\bcola\b|soft drink|lemonade|iced? tea/],['🥛',/milk$|milk\b(?!.*(choc|cheese|yogh?urt|quark))|soy drink|oat drink|almond drink|buttermilk/],
-['🥣',/oats|porridge|muesli|cereal|yogh?urt|quark|skyr|custard|soup/],['🍳',/fried egg|omelette/],['🥚',/^egg/],['🫒',/olive/],['🧈',/(?<!peanut )butter(?!milk|nut)|margarine/],['🥜',/peanut|almond|walnut|cashew|hazelnut|nuts?\b/],['🌻',/seeds|linseed/],
-['🥐',/croissant/],['🌯',/wrap|tortilla/],['🥪',/sandwich/],['🍕',/pizza/],['🍟',/fries|crisps|chips/],['🍘',/rice cake/],['🥞',/pancake/],['🍝',/pasta|spaghetti|macaroni|gnocchi|noodle/],['🍚',/rice|couscous|bulgur|quinoa|buckwheat|barley/],['🍞',/bread|toast|rusk|cracker|roll\b/],
-['🍠',/sweet potato/],['🥔',/potato/],['🥦',/broccoli|cauliflower|sprouts/],['🥒',/cucumber|zucchini|courgette|gherkin/],['🫜',/beetroot|radish/],['🥕',/carrot/],['🌶️',/sambal|chilli/],['🫑',/pepper(?!mint)/],['🍅',/tomato|ketchup/],['🍆',/aubergine/],['🌽',/corn/],['🍄',/mushroom/],['🧅',/onion|leek/],['🧄',/garlic/],['🎃',/pumpkin/],['🫛',/(?<!chick)peas\b|green bean/],['🥬',/lettuce|rocket|spinach|kale|cabbage|sauerkraut|endive|asparagus/],
-['🥑',/avocado/],['🍌',/banana/],['🥧',/pie\b/],['🍍',/pineapple/],['🍎',/apple/],['🍊',/orange|mandarin|grapefruit/],['🍑',/peach|nectarine|apricot|plum|prune/],['🍉',/watermelon/],['🍈',/melon/],['🍓',/strawberr/],['🫐',/blueberr/],['🍇',/raspberr|grapes|raisin|blackberr/],['🥝',/kiwi/],['🥭',/mango/],['🍐',/pear/],['🌴',/dates/],['🍒',/cherr|pomegranate/],['🍋',/lemon|lime/],
-['🧆',/hummus|falafel/],['🫘',/bean|lentil|chickpea|tofu|tempeh/],['🍗',/chicken|turkey|duck/],['🥓',/bacon/],['🍖',/ham\b|pork|sausage/],['🥩',/beef|steak|ribeye|mince|veal|lamb(?!')/],['🍣',/smoked salmon/],['🦐',/prawn|shrimp/],['🦪',/mussel|oyster/],['🐟',/mackerel|tuna|salmon|sardine|herring|cod\b|fish/],['🧀',/cheese|gouda|feta|parmesan|mozzarella/],
-['🍯',/honey|syrup/],['🍓',/jam/],['🧇',/waffle|stroopwafel/],['🍫',/chocolate/],['🍪',/biscuit|cookie/],['🍨',/ice cream/],['🍰',/cake|pastry/],['🧂',/salt|sugar|mayonnaise|sauce/]],
- GRP=[['🥬',/veg/i],['🍎',/fruit/i],['🥩',/meat/i],['🐟',/fish/i],['🥛',/dairy|milk/i],['🧀',/cheese/i],['🍞',/grain|bread|cereal/i],['🥜',/nut/i],['🫘',/legume/i],['🥤',/drink|beverage/i],['🍪',/sweet|sugar|pastry|biscuit/i],['🍲',/soup|mixed|meal/i],['🫒',/fat/i],['🥔',/potato/i],['🥚',/egg/i]];
-const pic=e=>{const n=e.name.toLowerCase(),g=F[byId(e.f)]?.g||'';return(PIC.find(x=>x[1].test(n))||GRP.find(x=>x[1].test(g))||['🍽️'])[0]};
-const rowOf=(e,k,icon,line)=>`<button class="item" data-a="edit" data-k="${k}" data-id="${esc(e.id)}"><span class="pic" aria-hidden="true">${icon}</span><span class="what"><b>${esc(e.name)}</b><small>${line}</small></span><span class="go" aria-hidden="true">›</span></button>`;
-const amt=e=>{const g=fmt(e.g)+(e.drink?' ml':' g');return e.label&&!/^\d+ ?(g|ml)$/.test(e.label)?`${g} <i>(${esc(e.label)})</i>`:g};
-const card=(m,right,rows)=>`<section class="eaten"><div class="meal"><h3>${m}</h3><span>${right}</span></div><div class="box">${rows}</div></section>`;
-const items=(L,k)=>MEALS.map(m=>{const x=L.filter(e=>e.meal===m),kc=x.length?sum(x)[0]:0;return x.length?card(m,`<b>${fmt(kc)} kcal</b> · ${Math.round(kc/tgt(0)*100)}% of your day`,x.map(e=>rowOf(e,k,pic(e),e.n[0]>=.5||!e.drink?`<em>${fmt(Math.round(e.n[0]||0))} kcal</em> • ${amt(e)}`:amt(e))).join('')):''}).join('')+
- (L.some(e=>e.meal===SUPS)?card(SUPS,'',L.filter(e=>e.meal===SUPS).map(e=>rowOf(e,k,'💊',esc(e.label))).join('')):'');
+const items=(L,k)=>MEALS.map(m=>{const x=L.filter(e=>e.meal===m);return x.length?`<div class="meal"><span>${m}</span><span class="dim">${fmt(sum(x)[0])} kcal</span></div>`+x.map(e=>`<button class="item" data-a="edit" data-k="${k}" data-id="${esc(e.id)}"><span><b>${esc(e.name)}</b><small>${e.label?esc(e.label)+', ':''}${fmt(e.g)} ${e.drink?'ml':'g'}</small></span><span class="r">${fmt(e.n[0]||0)} kcal</span></button>`).join(''):''}).join('')+
+ (L.some(e=>e.meal===SUPS)?`<div class="meal"><span>${SUPS}</span></div>`+L.filter(e=>e.meal===SUPS).map(e=>`<button class="item" data-a="edit" data-k="${k}" data-id="${esc(e.id)}"><span><b>${esc(e.name)}</b></span><span class="r">${esc(e.label)}</span></button>`).join(''):'');
 const top=(t,s='')=>`<div class="top"><div><h1>${t}</h1>${s?`<small>${s}</small>`:''}</div><button class="ico" data-a="settings" aria-label="Targets and settings">${I(IC.set)}</button></div>`;
 const seg=(k,v,o)=>`<div class="seg">${o.map(([a,l])=>`<button data-a="seg" data-k="${k}" data-v="${a}" aria-pressed="${v===a}">${l}</button>`).join('')}</div>`;
 const protein=L=>MEALS.map(m=>{const p=sum(L.filter(e=>e.meal===m))[1];return`<div class="gap" style="min-height:40px"><b>${m}</b>${bar(p/PMAX,'var(--prot)','prot')}<span>${fmt(p)} g${p>=PMIN&&p<=PMAX?' ✓':p>PMAX?' (50+)':''}</span></div>`}).join('');
@@ -2609,7 +2594,7 @@ today(){const k=ago(0),L=day(k),n=sum(L),d=tgt(0)-n[0],ov=over(n);return top('To
  ${st.sup.length?`<h2>Daily supplements</h2><div class="two" style="margin-top:0">${st.sup.map(s=>{const on=L.some(e=>e.f==='sup-'+s.id);return`<button data-a="sup" data-id="${s.id}" aria-pressed="${on}" class="sup"><b>${on?'✓ ':''}${esc(s.n)}</b><small>${fmt(s.dose)} ${s.u}${on?' taken':''}</small></button>`}).join('')}</div>`:''}
  <h2>Lowest so far today</h2>${gaps(n).slice(0,5).map(([i,p])=>`<button class="gap" data-a="nut" data-i="${i}"><b>${N[i][0].replace(/ EPA.*/,'')}</b>${bar(p,col(i))}<span>${fmt(tgt(i)-n[i])} ${N[i][1]} left</span></button>`).join('')||'<p>Every vitamin and mineral target is met.</p>'}
  <button class="pill wide" style="margin-top:14px" data-a="tab" data-v="ideas">See foods that fill these</button>
- <h2 class="big2">Eaten today</h2>${items(L,k)||'<p class="dim">Nothing yet. Tap “What did you eat?” to start.</p>'}`},
+ <h2>Eaten today</h2>${items(L,k)||'<p class="dim">Nothing yet. Tap “What did you eat?” to start.</p>'}`},
 nutrients(){const L=day(ago(0)),wd=weekDays(),n=span==='day'?sum(L):week(),D=span==='day'?1:wd.length||1;
  const src=i=>{const by={},all=span==='day'?L:wd.flatMap(day);all.forEach(e=>by[e.name]=(by[e.name]||0)+(e.n[i]||0)/D);const a=Object.entries(by).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5),miss=[...new Set(all.filter(e=>e.n[i]==null&&e.n[0]>5).map(e=>e.name))],guess=[...new Set(all.filter(e=>e.n[i]>0&&F[byId(e.f)]?.est.includes(i)).map(e=>e.name))];
   return`<div class="src">${a.map(x=>`<div><span>${esc(x[0])}</span><b>${fmt(x[1])} ${N[i][1]}</b></div>`).join('')||'No sources logged.'}${miss.length?`<p class="dim" style="margin-top:6px">No data for ${esc(miss.slice(0,4).join(', '))}${miss.length>4?` and ${miss.length-4} more`:''}, so the real total may be higher.</p>`:''}${guess.length?`<p class="dim" style="margin-top:6px">Estimated from similar foods for ${esc(guess.slice(0,4).join(', '))}${guess.length>4?` and ${guess.length-4} more`:''}.</p>`:''}${N[i][4]?`<p class="dim" style="margin-top:6px">Upper limit ${fmt(N[i][4])} ${N[i][1]}${i===7?', counted on retinol from animal foods only':i===17?', counted on added folic acid only':''}.</p>`:''}</div>`};
@@ -2672,7 +2657,6 @@ const setSheet=()=>show(head('Your targets')+[0,1,2,3,4].map(i=>inp('t-'+i,`${N[
  <h2>Leave out of suggestions</h2>${[['meat','Meat'],['fish','Fish and seafood'],['dairy','Dairy'],['egg','Eggs'],['nut','Nuts and seeds']].map(([k,l])=>`<label class="set" style="min-height:44px">${l}<input type="checkbox" id="no-${k}" data-no="${k}" ${st.no.includes(k)?'checked':''}></label>`).join('')}
  ${NATIVE?`${st.holdNote?`<p class="dim" style="font-size:14px;margin-top:18px">Listening in the app was not available last time: ${esc(st.holdNote)}.</p>`:''}<h2>Dictation language</h2><div class="seg">${[['nl-NL','Nederlands'],['en-GB','English']].map(([a,l])=>`<button data-a="lang" data-v="${a}" aria-pressed="${st.lang===a}">${l}</button>`).join('')}</div>`:`<h2>Medium widget</h2>${widget()}`}
  <h2>My own foods</h2>${st.own.map(o=>`<div class="set"><span>${esc(o.n)}</span><button data-a="delown" data-id="${esc(o.id)}" style="color:var(--warn);font-weight:800">Remove</button></div>`).join('')}<div class="two" style="margin-top:4px"><button data-a="new">+ Add a food from its label</button></div>
- ${NATIVE?`<h2>Updates</h2><label class="set">GitHub repository<input class="field" id="repo" style="max-width:58%" data-repo="1" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name/nutrients" value="${esc(self.BOOT.update?.repo||'')}"></label><small id="upd">${self.BOOT.update?.repo?`Version ${esc(self.BOOT.update.version||'installed by hand')}. New versions install by themselves when you open the app.`:'Fill this in once and the app keeps itself up to date.'}</small><div class="two" style="margin-top:10px"><button data-a="update">Check for a new version</button></div>`:''}
  <h2>Where the numbers come from</h2><p class="dim" style="font-size:15px">Dutch Food Composition Database, NEVO-online version 2025/9.0, National Institute for Public Health and the Environment (RIVM). Licence: <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>. NEVO has no vitamin B5, choline or manganese, so those come from the USDA National Nutrient Database, release 28. Other gaps are estimated from similar foods. Tap a nutrient to see which.</p>
  ${NATIVE?'':'<div class="two"><button data-a="clear">Clear and start mine</button><button data-a="reset">Restore samples</button></div>'}`,'Your targets');
 let base=-1,from=null;
@@ -2702,7 +2686,6 @@ saveedit(){const g=+$('eg').value;if(!(g>0))return;hide();change('Amount saved',
 del(){hide();change('Deleted',()=>st.log[ed.k]=day(ed.k).filter(x=>x.id!==ed.id))},
 mic(d){if(H)return stopTalk();if(Speech&&!noHold)return startTalk(d.hold);dictate(d.hold)},
 talkdone(){stopTalk()},
-update(){const v=$('repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/(\.git)?\/?$/,'');if(!/^[\w.-]+\/[\w.-]+$/.test(v))return $('upd').textContent='Enter it as name/repository.';$('repo').value=v;(self.BOOT.update??={}).repo=v;save();self.OUT.push({type:'update',repo:v});$('upd').textContent='Checking…'},
 talkcancel(){endHold();toast('Nothing was saved.')},
 recent(d){rows=rec[d.i][1].map(e=>({raw:e.name,i:byId(e.f),q:1,u:'g',g:e.g}));typed=false;drawRows();$('sheet').scrollTop=0},
 drop(d){rows.splice(d.i,1);drawRows()},
@@ -2801,9 +2784,7 @@ let seen=ago(0);const newDay=()=>{if(seen!==ago(0)){seen=ago(0);draw();save()}};
 self.heard=t=>{if(!t)return;if(direct){direct=false;return commit(t)}st.draft=(st.draft?st.draft.replace(/[,\s]*$/,', '):'')+t;save();logSheet()};
 draw();
 if(NATIVE){save();if(self.BOOT.talk){if(self.BOOT.talk==='sheet')logSheet();setTimeout(()=>startTalk(self.BOOT.talk),300)}else if(self.BOOT.text)self.heard(self.BOOT.text);else if(self.BOOT.log)logSheet()}
-// messages from the script about updates
-self.updated=(m,quiet)=>{if($('upd'))$('upd').textContent=m;else if(!quiet)toast(m)};
-self.__t={parse,F,grams,pic};
+self.__t={parse,F,grams};
 self.FRAMES=0;const beat=()=>{if(++self.FRAMES<5)requestAnimationFrame(beat)};requestAnimationFrame(beat);
 }
 
