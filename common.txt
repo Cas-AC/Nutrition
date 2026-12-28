@@ -1,0 +1,205 @@
+# NEVO code|name|spoken names (EN + NL)|unit grams: e each, s slice, c cup, t tbsp|usual portion g|portion label|group|suggest (2 = regular food)|drink|USDA id for B5, choline, manganese
+84|Egg|egg,ei,eieren,boiled egg,gekookt ei|e50|100|2 eggs|egg|2||01123
+601|Olive oil|olive oil,olijfolie,oil,olie,extra virgin olive oil|c216,t13|13|1 tbsp|fat|2||04053
+246|Whole grain bread|whole grain bread,wholegrain bread,whole wheat bread,volkoren boterham,volkorenbrood,volkoren brood,boterham,brood,bread,toast,bruin brood,brown bread|s35,e35|70|2 slices|grain|2||18075
+2351|White bread|white bread,wit brood,witbrood,witte boterham|s35,e35|70|2 slices|grain|0||18069
+242|Rye bread|rye bread,roggebrood|s45,e45|45|1 slice|grain|2||18060
+1481|Rice cakes|rice cake,rijstwafel|e7.5,s7.5|15|2 rice cakes|grain|0||19051
+2359|Tortilla wrap|tortilla,wrap,tortilla wrap,wheat wrap|e62,s62|62|1 wrap|grain|0||18364
+5482|Whole wheat wrap|whole wheat wrap,volkoren wrap,volkoren tortilla,whole grain wrap|e62,s62|62|1 wrap|grain|1||28295
+5418|Gnocchi, uncooked|gnocchi||250|½ pack|grain|0||
+5417|Gnocchi, cooked|cooked gnocchi|c150|200|1 plate cooked|grain|0||
+1889|Couscous, dry|couscous|c173,t11|75|1 portion dry|grain|0||20028
+2158|Couscous, cooked|cooked couscous|c157|180|1 plate cooked|grain|0||20029
+5518|Whole wheat couscous, dry|whole wheat couscous,volkoren couscous|c173,t11|75|1 portion dry|grain|1||
+5539|Whole wheat couscous, cooked|cooked whole wheat couscous,cooked volkoren couscous|c157|180|1 plate cooked|grain|0||
+5|White rice, dry|white rice,rice,rijst,witte rijst,basmati rice,basmati rijst|c185,t12|75|1 portion dry|grain|0||20444
+658|White rice, cooked|cooked white rice,cooked rice,cooked rijst,cooked witte rijst,cooked basmati rice,cooked basmati rijst|c158|180|1 plate cooked|grain|0||20445
+712|Brown rice, dry|brown rice,zilvervliesrijst,whole grain rice,bruine rijst|c185,t12|75|1 portion dry|grain|2||20036
+1014|Brown rice, cooked|cooked brown rice,cooked zilvervliesrijst,cooked whole grain rice,cooked bruine rijst|c202|180|1 plate cooked|grain|0||20037
+1019|Buckwheat, dry|buckwheat,boekweit,buckwheat groats|c170|75|1 portion dry|grain|2||20008
+1015|Bulgur, dry|bulgur|c140,t9|75|1 portion dry|grain|1||20012
+3200|Bulgur, cooked|cooked bulgur|c182|180|1 plate cooked|grain|0||20013
+3153|Quinoa, dry|quinoa|c170,t11|75|1 portion dry|grain|1||20035
+3154|Quinoa, cooked|cooked quinoa|c185|180|1 plate cooked|grain|0||20137
+213|Oats|oat,oats,oatmeal,havermout,porridge,porridge oat|c81,t6|60|1 bowl dry|grain|2||08120
+4|Pasta, dry|pasta,spaghetti,macaroni,penne,white pasta||100|1 portion dry|grain|0||20420
+659|Pasta, cooked|cooked pasta,cooked spaghetti,cooked macaroni,cooked penne,cooked white pasta|c124|200|1 plate cooked|grain|0||20421
+811|Whole wheat pasta, dry|whole wheat pasta,volkoren pasta,whole grain pasta,volkoren spaghetti||100|1 portion dry|grain|1||20124
+2157|Whole wheat pasta, cooked|cooked whole wheat pasta,cooked volkoren pasta,cooked whole grain pasta,cooked volkoren spaghetti|c117|200|1 plate cooked|grain|0||20125
+1|Potatoes|potato,potatoes,aardappel,aardappelen|e100|250|1 portion raw|veg|2||11352
+982|Potatoes, cooked|cooked potato,cooked potatoes,cooked aardappel,cooked aardappelen|e85,c156|200|1 portion|veg|0||11367
+2325|Potatoes with skin, cooked|baked potato,gepofte aardappel,cooked potato with skin|e150|200|1 portion|veg|0||11674
+671|Sweet potato|sweet potato,zoete aardappel|e200|200|1 portion raw|veg|2||11507
+2112|Sweet potato, cooked|cooked sweet potato,cooked zoete aardappel|e150,c200|200|1 portion|veg|0||11510
+921|Broccoli|broccoli|e400,c91|200|1 portion raw|veg|2||11090
+920|Broccoli, cooked|cooked broccoli|c156,e150|150|1 portion|veg|0||11091
+14|Cauliflower|cauliflower,bloemkool|e600,c107|200|1 portion raw|veg|2||11135
+15|Cauliflower, cooked|cooked cauliflower,cooked bloemkool|c124,e600|150|1 portion|veg|0||11136
+922|Zucchini|zucchini,courgette|e250,c124|125|½ courgette raw|veg|0||11477
+966|Zucchini, cooked|cooked zucchini,cooked courgette|e250,c180|125|½ courgette|veg|0||11478
+12|Beetroot|beetroot,beet,rode biet,bieten,rode bieten|e90,c136|150|1 portion raw|veg|2||11080
+958|Beetroot, cooked|cooked beetroot,cooked beet,cooked rode biet,cooked bieten,cooked rode bieten|e75,c170|150|1 portion|veg|0||11081
+71|Carrot|carrot,wortel,wortelen,worteltjes|e75,c128|150|2 carrots|veg|2||11124
+884|Red bell pepper|bell pepper,red pepper,paprika,rode paprika,sweet pepper,red bell pepper|e150,c149|150|1 pepper|veg|2||11821
+2734|Tomato|tomato,tomaat,tomaten|e85,c180|170|2 tomatoes|veg|0||11529
+2731|Cherry tomatoes|cherry tomato,cherrytomaat,cherrytomaten,snoeptomaatjes|e12,c149|120|10 tomatoes|veg|0||11529
+2739|Cucumber|cucumber,komkommer|e400,s8,c104|100|¼ cucumber|veg|0||11205
+65|Lamb's lettuce|lamb's lettuce,lambs lettuce,veldsla,corn salad|c25|50|2 handfuls|veg|2||11190
+2346|Lettuce|lettuce,sla,salad,green salad,salade|c47|75|1 bowl|veg|0||11251
+2736|Rocket|rocket,arugula,rucola|c20|40|2 handfuls|veg|0||11959
+51|Spinach|spinach,spinazie,raw spinach,rauwe spinazie,baby spinach|c30|150|1 portion raw|veg|1||11457
+52|Spinach, cooked|cooked spinach|c180|150|1 portion|veg|0||11458
+959|Kale|kale,boerenkool|c30|150|1 portion raw|veg|1||11233
+16|Kale, cooked|cooked kale,cooked boerenkool|c130|150|1 portion|veg|0||11234
+564|Brussels sprouts|brussels sprout,sprout,spruitjes|e15,c88|200|1 portion raw|veg|1||11098
+55|Brussels sprouts, cooked|cooked brussels sprout,cooked sprout,cooked spruitjes|e15,c156|150|1 portion|veg|0||11099
+50|Green beans|green bean,sperziebonen,sperzieboon|c100|150|1 portion raw|veg|0||11052
+951|Green beans, cooked|cooked green bean,cooked sperziebonen,cooked sperzieboon|c125|150|1 portion|veg|0||11053
+23|Green peas|green pea,pea,doperwten,erwten|c145|150|1 portion raw|veg|1||11304
+953|Green peas, cooked|cooked green pea,cooked pea,cooked doperwten,cooked erwten|c160|150|1 portion|veg|0||11305
+3220|Green asparagus|asparagus,asperge,green asparagus,groene asperge|e17|150|1 portion raw|veg|1||11011
+5493|Green asparagus, cooked|cooked asparagus,cooked asperge,cooked green asparagus,cooked groene asperge|e15|150|1 portion|veg|0||11012
+19|Mushrooms|mushroom,champignon|e15,c96|125|½ box raw|veg|1||11260
+20|Mushrooms, cooked|cooked mushroom,cooked champignon|c100,e12|100|1 portion|veg|0||11260
+63|Onion|onion,ui,uien|e85,c160|85|1 onion|veg|0||11282
+830|Garlic|garlic,knoflook,garlic clove,teen knoflook|e3|3|1 clove|veg|0||11215
+682|Pumpkin|pumpkin,pompoen|c116|200|1 portion raw|veg|0||11422
+2113|Pumpkin, cooked|cooked pumpkin,cooked pompoen|c245|150|1 portion|veg|0||11423
+10|Aubergine|aubergine,eggplant|e300,c82|150|½ aubergine raw|veg|0||11209
+11|Aubergine, cooked|cooked aubergine,cooked eggplant|e250|125|½ aubergine|veg|0||
+57|Sweetcorn|sweetcorn,corn,mais|c145,e103|100|1 portion|veg|0||11168
+562|Leek|leek,prei|e150,c89|150|1 leek raw|veg|0||11246
+37|Leek, cooked|cooked leek,cooked prei|e150|150|1 portion|veg|0||11247
+73|Sauerkraut|sauerkraut,zuurkool|c142|200|1 portion|veg|0||11439
+74|Sauerkraut, cooked|cooked sauerkraut,cooked zuurkool|c142|150|1 portion|veg|0||11439
+1232|Sambal oelek|sambal,sambal oelek|t15|5|1 tsp|other|0||11819
+689|Avocado|avocado|e140,c150|70|½ avocado|fruit|2||09037
+151|Banana|banana,banaan,bananen|e120,c150|120|1 banana|fruit|2||09040
+875|Apple|apple,appel|e145,s20,c125|145|1 apple|fruit|0||09003
+171|Orange|orange,sinaasappel|e130|130|1 orange|fruit|1||09200
+165|Mandarin|mandarin,mandarijn,tangerine,clementine,clementijn|e60|120|2 mandarins|fruit|2||09218
+162|Grapefruit|grapefruit|e200|200|1 grapefruit|fruit|2||09112
+1812|Nectarine|nectarine|e120|120|1 nectarine|fruit|0||09191
+5079|Peach|peach,perzik|e120|120|1 peach|fruit|0||09236
+170|Plums|plum,pruim,pruimen|e55|110|2 plums|fruit|0||09279
+190|Prunes|prune,dried plum,gedroogde pruimen|e9|40|4 prunes|fruit|0||09291
+1105|Watermelon|watermelon|s250,c152|250|1 slice|fruit|0||09326
+148|Strawberries|strawberry,strawberries,aardbei,aardbeien|e15,c150|150|10 strawberries|fruit|2||09316
+152|Blueberries|blueberry,blueberries,blauwe bessen,blauwe bes|e1.5,c148|100|1 bowl|fruit|2||09050
+161|Raspberries|raspberry,raspberries,framboos,frambozen|c123,e4|100|1 bowl|fruit|1||09302
+160|Grapes|grape,druif,druiven|e6,c151|125|1 bunch|fruit|0||09132
+1056|Kiwi|kiwi|e75|75|1 kiwi|fruit|1||09148
+692|Mango|mango|e200,c165|150|½ mango|fruit|1||09176
+2748|Pear|pear,peer,peren|e160|160|1 pear|fruit|0||09252
+150|Pineapple|pineapple,ananas|s60,c165|150|1 bowl|fruit|0||09266
+181|Dates|date,dates,dadel,medjool,medjool date,medjool dadel|e20|40|2 dates|fruit|0||09421
+33|Raisins|raisin,rozijn,rozijnen|t10,c150|25|1 handful|fruit|0||09298
+1007|Pomegranate|pomegranate,granaatappel|e150|75|½ pomegranate|fruit|0||09286
+120|Lentils, dry|lentil,linzen|c192,t12|75|1 portion dry|legume|2||16069
+970|Lentils, cooked|cooked lentil,cooked linzen|c198,t20|150|1 bowl cooked|legume|0||16070
+u16056|Chickpeas, dry|chickpea,chick pea,kikkererwten,kikkererwt|c200,t12.5|75|1 portion dry|legume|2||16056
+1095|Chickpeas, cooked|cooked chickpea,cooked chick pea,cooked kikkererwten,cooked kikkererwt|c164,t20|150|1 bowl|legume|0||16057
+1894|Kidney beans, dry|kidney bean,red kidney bean,kidneybonen|c184,t12|75|1 portion dry|legume|1||16032
+5173|Kidney beans, cooked|cooked kidney bean,cooked red kidney bean,cooked kidneybonen|c177,t20|150|1 bowl|legume|0||16033
+u16014|Black beans, dry|black bean,zwarte bonen|c194,t12|75|1 portion dry|legume|1||16014
+5176|Black beans, canned|canned black bean,zwarte bonen blik|c172,t20|240|1 tin drained|legume|0||16015
+117|White or brown beans, dry|white bean,brown bean,witte bonen,bruine bonen|c202,t12.5|75|1 portion dry|legume|1||16049
+5168|Brown beans, cooked|cooked brown bean|c177,t20|150|1 bowl|legume|0||
+5175|White beans, cooked|cooked white bean|c179,t20|150|1 bowl|legume|0||16050
+5519|Tofu|tofu|s50|100|1 portion|legume|1||16426
+5573|Tempeh|tempeh,tempe|s30|100|1 portion|legume|1||16114
+3207|Hummus|hummus,houmous,hoemoes|t15|45|3 tbsp|legume|0||16158
+1634|Chicken breast, raw|chicken breast,chicken,kip,kipfilet,kipborstfilet,chicken fillet,kipborst|e175|175|1 fillet raw|meat|2||05062
+1392|Chicken breast, cooked|cooked chicken breast,cooked chicken,cooked kip,cooked kipfilet,cooked kipborstfilet,cooked chicken fillet,cooked kipborst|e130|130|1 fillet|meat|0||05064
+1405|Ground beef, raw|ground beef,minced beef,rundergehakt,runder gehakt,gehakt,beef mince|e100|150|1 portion raw|meat|2||23567
+1540|Ground beef, cooked|cooked ground beef,cooked minced beef,cooked rundergehakt,cooked runder gehakt,cooked gehakt,cooked beef mince|e100|120|1 portion|meat|0||23565
+3034|Lean ground beef, raw|lean ground beef,mager rundergehakt,lean minced beef|e100|150|1 portion raw|meat|1||23557
+3035|Lean ground beef, cooked|cooked lean ground beef,cooked mager rundergehakt,cooked lean minced beef|e100|120|1 portion|meat|0||23565
+1400|Steak, raw|steak,biefstuk,beef steak|e175|175|1 steak raw|meat|2||23611
+1536|Steak, cooked|cooked steak,cooked biefstuk,cooked beef steak|e130|130|1 steak|meat|0||13454
+3032|Ribeye, raw|ribeye,rib eye,rib eye steak,ribeye steak|e250|250|1 steak raw|meat|0||23175
+2905|Ribeye, cooked|cooked ribeye,cooked rib eye,cooked rib eye steak,cooked ribeye steak|e200|200|1 steak|meat|0||13454
+1776|Grilled ham|ham,beenham,gegrilde beenham,grilled ham,achterham|s18|54|3 slices|meat|0||10134
+3001|Turkey slices|turkey,kalkoen,kalkoenfilet|s15|45|3 slices|meat|0||07081
+1422|Pork tenderloin, raw|pork tenderloin,varkenshaas|e300|150|1 portion raw|meat|0||10060
+1556|Pork tenderloin, cooked|cooked pork tenderloin,cooked varkenshaas|e130|130|1 portion|meat|0||10061
+604|Mackerel|mackerel,makreel,steamed mackerel,gestoomde makreel|e150|100|1 portion|fish|2||15047
+1590|Tuna in water|tuna,tonijn,tuna in water,tonijn in water,canned tuna,tonijn uit blik|c154|112|1 tin drained|fish|2||15121
+1587|Salmon, raw|salmon,zalm,zalmfilet,salmon fillet|e125|125|1 fillet raw|fish|1||15236
+1610|Salmon, cooked|cooked salmon,cooked zalm,cooked zalmfilet,cooked salmon fillet|e125|125|1 fillet|fish|0||15237
+1096|Smoked salmon|smoked salmon,gerookte zalm|s25|75|3 slices|fish|1||15077
+355|Sardines|sardine,sardientjes|e25|90|1 tin|fish|1||15088
+350|Herring|herring,haring,hollandse nieuwe,zoute haring|e75|75|1 herring|fish|1||15041
+820|Cod, raw|cod,kabeljauw|e150|150|1 fillet raw|fish|1||15015
+819|Cod, cooked|cooked cod,cooked kabeljauw|e150|150|1 fillet|fish|0||15016
+3320|Prawns|prawn,shrimp,garnaal,garnalen|e10|100|1 portion|fish|1||15271
+111|Mussels|mussel,mosselen|e8|150|1 portion|fish|1||15165
+286|Semi-skimmed milk|milk,melk,halfvolle melk,semi skimmed milk|c240|200|1 glass|dairy|2|d|01174
+279|Whole milk|whole milk,volle melk|c240|200|1 glass|dairy|0|d|01211
+294|Skimmed milk|skimmed milk,magere melk|c240|200|1 glass|dairy|1|d|01151
+289|Buttermilk|buttermilk,karnemelk|c240|200|1 glass|dairy|1|d|01088
+1502|Semi-skimmed yogurt|yogurt,yoghurt,halfvolle yoghurt|c245,t15|200|1 bowl|dairy|1||01117
+278|Whole milk yogurt|whole yogurt,volle yoghurt,full fat yogurt|c245,t15|200|1 bowl|dairy|0||01116
+301|Low-fat yogurt|low fat yogurt,magere yoghurt|c245,t15|200|1 bowl|dairy|1||01118
+2503|Greek yogurt|greek yogurt,griekse yoghurt|c245,t15|200|1 bowl|dairy|0||01293
+305|Low-fat quark|quark,kwark,magere kwark,low fat quark|c245,t20|250|1 bowl|dairy|1||01256
+5295|Skyr|skyr|c245,t20|250|1 bowl|dairy|1||01256
+654|Cottage cheese|cottage cheese,huttenkase|c210,t20|100|½ tub|dairy|1||01012
+513|Gouda|cheese,kaas,gouda,goudse kaas,48+ kaas|s20|40|2 slices|dairy|1||01022
+3362|Feta|feta,feta cheese,feta kaas|c150|40|1 portion|dairy|0||01019
+718|Parmesan|parmesan,parmezaan,parmezaanse kaas,parmesan cheese|t6|15|2½ tbsp|dairy|0||01033
+1955|Mozzarella|mozzarella|e125|62|½ ball|dairy|0||01026
+310|Butter|butter,boter,roomboter|t14,s6|6|for 1 slice|fat|0||01145
+5049|Almonds|almond,almonds,amandel,amandelen|e1.2,c143,t10|25|1 handful|nut|2||12061
+206|Walnuts|walnut,walnoot,walnoten|e4,c117,t8|25|1 handful|nut|1||12155
+199|Cashews|cashew,cashew nut,cashewnoten|e1.6,c137,t10|25|1 handful|nut|1||12085
+200|Hazelnuts|hazelnut,hazelnoot,hazelnoten|e1.2,c135|25|1 handful|nut|1||12120
+203|Brazil nuts|brazil nut,paranoot,paranoten|e4|8|2 nuts|nut|1||12078
+204|Peanuts|peanut,pinda|e1,c146|25|1 handful|nut|0||16087
+207|Mixed nuts|nut,mixed nut,noten,ongezouten noten|c140|25|1 handful|nut|1||12635
+3447|Chia seeds|chia seed,chia,chiazaad|t12,c170|15|1 heaped tbsp|nut|2||12006
+867|Linseed|linseed,flaxseed,lijnzaad|t10,c165|15|1½ tbsp|nut|1||12220
+2806|Pumpkin seeds|pumpkin seed,pompoenpitten|t10,c129|25|1 handful|nut|1||12014
+872|Sunflower seeds|sunflower seed,zonnebloempitten|t10,c140|25|1 handful|nut|1||12036
+5275|Peanut butter|peanut butter,pindakaas|t16,s15|15|for 1 slice|nut|0||16398
+644|Coffee|coffee,koffie,espresso,black coffee|c125,e125|125|1 cup|drink|0|d|14209
+645|Tea|tea,thee,green tea,groene thee|c200,e200|200|1 cup|drink|0|d|14355
+1885|Water|water,tap water,kraanwater,sparkling water,spa|c250,e250|250|1 glass|drink|0|d|14411
+1314|Fried egg|fried egg,gebakken ei,gebakken eieren,spiegelei|e50|100|2 eggs|egg|0||01128
+5321|Omelette or scrambled eggs|omelette,omelet,scrambled egg,roerei|e60|120|2 eggs|egg|0||01132
+870|Soy drink, unsweetened|soy milk,soya milk,sojamelk,sojadrink,soy drink|c240|200|1 glass|dairy|0|d|16222
+5463|Oat drink, unsweetened|oat milk,oat drink,havermelk,haverdrank,haverdrink|c240|200|1 glass|dairy|0|d|
+5464|Almond drink, unsweetened|almond milk,almond drink,amandelmelk,amandeldrank,amandeldrink|c240|200|1 glass|dairy|0|d|14091
+390|Beer|beer,bier,biertje,pils,pilsje,lager|e250,c250|250|1 glass|Alcoholic beverages|0||14003
+422|Red wine|red wine,rode wijn,wine,wijn,wijntje|c125|125|1 glass|Alcoholic beverages|0||14096
+423|White wine|white wine,witte wijn|c125|125|1 glass|Alcoholic beverages|0||
+713|Stroopwafel|stroopwafel,syrup waffle|e32|32|1 stroopwafel|Pastry and biscuits|0||
+1311|Chocolate sprinkles|hagelslag,chocolate sprinkles,chocoladehagelslag|t10,s15|15|for 1 slice|Sugar|0||
+2818|Croissant|croissant|e45|45|1 croissant|Bread|0||18239
+1586|Smoked mackerel|smoked mackerel,gerookte makreel,gerookte makreelfilet|e100|100|1 fillet|fish|1||15047
+761|Clear chicken or beef soup with vegetables|chicken soup,kippensoep,groentesoep met vlees|c250|250|1 bowl|Soups|0||
+3185|Chickpeas, canned|canned chickpea,kikkererwten blik|c164,t20|240|1 tin drained|legume|0||
+5169|Lentils, canned|canned lentil,linzen blik|c164,t20|240|1 tin drained|legume|0||
+3184|Kidney beans, canned|canned kidney bean,kidneybonen blik|c164,t20|240|1 tin drained|legume|0||
+660|Brown beans, canned|canned brown bean,bruine bonen blik|c164,t20|240|1 tin drained|legume|0||
+3049|White beans, canned|canned white bean,witte bonen blik|c164,t20|240|1 tin drained|legume|0||
+377|Sugar|sugar,suiker|t12,e4|5|1 teaspoon|Sugar|0||
+395|Cola|cola,coke,coca cola,pepsi|e330|250|1 glass|drink|0|d|
+1523|Cola light or zero|cola light,cola zero,coke zero,diet coke,pepsi max,light cola,sugar free cola|e330|250|1 glass|drink|0|d|
+443|Honey|honey,honing|t20|15|1 spoon|Sugar|0||
+445|Jam|jam|t20,s15|15|for 1 slice|Sugar|0||
+251|Apple pie|apple pie,appeltaart|s120,e120|120|1 slice|sweet|0||
+228|Crackers|cracker,crackers|e8,s8|24|3 crackers|grain|0||
+229|Crispbread|crispbread,knackebrod|e10,s10|20|2 pieces|grain|0||
+227|Rusk|rusk,beschuit,beschuitje|e10|20|2 pieces|grain|0||
+5432|Pizza margherita|pizza,pizza margherita|e350,s60|350|1 pizza|meal|0||
+2108|Fries|fries,french fries,friet,frietjes,patat,frites||150|1 portion|meal|0||
+122|Crisps|chips,crisps,potato chips|c25|30|1 handful|snack|0||
+462|Ketchup|ketchup,tomato ketchup,tomatenketchup|t17|15|1 spoon|sauce|0||
+451|Mayonnaise|mayonnaise,mayo,mayonaise|t14|15|1 spoon|sauce|0||
+432|Dark chocolate|dark chocolate,pure chocolade|e5,s5|20|4 squares|Sugar|0||
+431|Milk chocolate|milk chocolate,melkchocolade,chocolate,chocolade|e5,s5|20|4 squares|Sugar|0||
+258|Biscuit|cookie,cookies,biscuit,koekje,koekjes|e12|24|2 biscuits|sweet|0||
+410|Orange juice|orange juice,sinaasappelsap,jus d'orange,jus||200|1 glass|drink|0|d|
+303|Ice cream|ice cream,ijs,ijsje|s50,e75|75|1 portion|sweet|0||

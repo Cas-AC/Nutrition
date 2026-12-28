@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nutrient tracker prototype</title>
+<meta name="claude:search" content="A tappable phone app prototype for logging food in plain words and tracking calories, macros, water, vitamins and minerals. Type a meal, check the matched foods, and see circles showing what is left today, whole food suggestions for gaps, protein per meal, and a searchable food diary. Black with bright produce colours; food diary, macro and micronutrient tracker, with a home screen widget preview.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#17191b;--up:#2b2e31;--ink:#f7f6ec;--dim:#a9adb0;--carb:#ffcb3d;--prot:#ff8a5f;--fat:#b9dc4f;--water:#62caf3;--vit:#f79ccb;--min:#6fe0bd;--warn:#ff7b7b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Nunito,ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;min-height:44px;text-align:inherit}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+h1{font-size:32px;line-height:1.05;font-weight:900;margin:0}
+h2{font-size:19px;font-weight:900;margin:28px 0 10px}
+p{margin:0}small,.dim{color:var(--dim)}small{font-size:14px}
+.stage{height:100%;display:flex;justify-content:center;align-items:center;gap:56px}
+.phone::before{content:'';position:absolute;inset:0 0 auto;height:env(safe-area-inset-top);background:linear-gradient(#000 82%,transparent);z-index:3;pointer-events:none}
+.phone{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+main{flex:1;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 28px max(18px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch}
+aside{display:none;width:364px}
+aside h2{margin-top:0}
+@media(min-width:900px){
+ .phone{width:402px;height:min(844px,calc(100% - 40px));border-radius:48px;box-shadow:0 0 0 10px #17191b,0 0 0 12px #3a3e42}
+ main{padding:30px 20px 28px}aside{display:block}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.ico{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.say{display:flex;align-items:center;gap:12px;width:100%;background:var(--ink);color:#111;border-radius:22px;padding:10px 10px 10px 18px;font-weight:800;font-size:17px}
+.say button:first-child{flex:1}.say small{display:block;color:#5c5c54;font-weight:700}
+.mic{background:var(--prot);color:#3a1509;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s}.mic svg,.mic i{pointer-events:none}.mic i{width:20px;height:20px;border-radius:5px;background:currentColor}
+.say .mic{width:60px;height:60px}.mic.on{transform:scale(1.15);box-shadow:0 0 0 7px #ff8a5f55}
+.live{position:absolute;left:16px;right:16px;bottom:96px;background:var(--prot);color:#2b0f06;border-radius:20px;padding:14px 18px;z-index:10;font-weight:800}.live[hidden]{display:none}.live b{display:block;font-size:14px}.live span{display:block;font-size:18px;line-height:1.3;max-height:30vh;overflow:auto}.live div{display:flex;gap:10px;margin-top:12px}.live button{flex:1;text-align:center;border-radius:14px;background:#2b0f0622;font-weight:900}.live button:last-child{background:#2b0f06;color:#fff}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:22px 0 18px}
+.ring{position:relative;display:grid;place-items:center}
+.ring svg{width:100%;display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-linecap:round;transition:stroke-dashoffset .5s}
+.ring>div{position:absolute;text-align:center;line-height:1.05}
+.big{width:158px}.big b{font-size:38px;font-weight:900;display:block}
+.hero ul{list-style:none;margin:0;padding:0}.hero li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--up)}
+.hero li:last-child{border:0}.hero b{font-weight:900}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}
+.four b{font-size:20px;font-weight:900}.four small{display:block;font-size:13px}
+.four p{font-weight:800;margin-top:6px;font-size:15px}
+.two{display:flex;gap:8px;margin-top:16px}
+.two .sup{padding:8px 6px;line-height:1.25}.two .sup small{display:block}.two .sup[aria-pressed=true]{background:#173f35}
+.two button{flex:1;text-align:center;background:var(--card);border-radius:14px;font-weight:800}
+.bar{height:9px;border-radius:9px;background:var(--up);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.gap{display:grid;grid-template-columns:104px 1fr 92px;gap:12px;align-items:center;width:100%}
+.gap b{font-weight:800}.gap>span:last-child{text-align:right}
+.big2{font-size:26px;margin:36px 0 16px}.eaten{margin:0 0 26px}.eaten .meal{margin:0 2px 10px}.eaten h3{font-size:20px;font-weight:900;line-height:1.2;margin:0}.eaten .meal span{color:var(--dim);font-size:14px}.eaten .meal b{color:var(--min);font-weight:900;font-size:15px}
+.box{background:var(--card);border-radius:20px;overflow:hidden}
+.item{display:flex;align-items:center;gap:14px;width:100%;padding:11px 14px;border-bottom:1px solid #2b2e31}.box .item:last-child{border-bottom:0}
+.item b{display:block;font-weight:800;line-height:1.25}.box .item b{font-size:17px}.pic{width:48px;height:48px;border-radius:14px;background:#26292c;display:grid;place-items:center;font-size:27px;line-height:1;flex:none}.what{flex:1}.what small{display:block;margin-top:3px;font-size:15px}.what em{font-style:normal;color:var(--min);font-weight:800}.what i{font-style:normal}.go{color:#6d7276;font-size:24px;line-height:1}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:#0b0c0d;padding:6px 6px max(10px,env(safe-area-inset-bottom))}
+nav button{display:grid;justify-items:center;gap:1px;font-size:13px;font-weight:700;color:var(--dim)}
+nav button[aria-current=page]{color:var(--ink)}
+nav .add{width:56px;height:56px;border-radius:50%;background:var(--ink);color:#111;place-content:center;margin:auto}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;margin-bottom:8px}
+.seg button{flex:1;text-align:center;border-radius:11px;font-weight:800;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#111}
+.nut{width:100%;display:block;padding:9px 0}
+.nut span{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.nut b{font-weight:800}
+.src{background:var(--card);border-radius:14px;padding:12px 14px;margin:2px 0 10px;font-size:15px}
+.src div{display:flex;justify-content:space-between;gap:10px}
+.idea{background:var(--card);border-radius:22px;padding:16px;margin-top:12px}
+.idea h3{margin:0;font-size:20px;font-weight:900}
+.idea header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.idea .gap{grid-template-columns:104px 1fr 48px;padding:4px 0;font-size:15px}
+.idea .gap span:last-child{text-align:right;font-weight:800}
+.bar.duo{display:flex}.bar.duo i{border-radius:0;flex:none}.bar.duo i:first-child{background:#7b8085}
+.pill{background:var(--ink);color:#111;font-weight:900;border-radius:22px;padding:0 18px;flex:none}
+.pill.wide{width:100%;min-height:54px;border-radius:18px;text-align:center;font-size:17px}
+.pill:disabled{opacity:.4}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal small{font-size:13px}
+.day{height:62px;border-radius:12px;background:var(--card);position:relative;overflow:hidden;text-align:center;font-weight:800;width:100%}
+.day i{position:absolute;inset:auto 0 0;background:#2f7159}.day span{position:relative}
+.day[aria-pressed=true]{outline:3px solid var(--ink)}.day:disabled{opacity:.35;cursor:default}
+.field{width:100%;min-height:48px;border-radius:14px;border:0;background:var(--card);padding:10px 14px;font-size:16px}
+.field::placeholder,textarea::placeholder{color:var(--dim);opacity:1}
+.shade{position:absolute;inset:0;background:#000b;display:flex;align-items:flex-end;z-index:5}
+.shade[hidden]{display:none}
+.sheet{background:#101113;width:100%;max-height:min(94%,calc(100% - env(safe-area-inset-top) - 10px));overflow-y:auto;border-radius:28px 28px 0 0;padding:18px 18px max(22px,env(safe-area-inset-bottom))}
+.sheet textarea{width:100%;min-height:92px;border:0;border-radius:18px;background:var(--ink);color:#111;padding:14px 16px;font-size:18px;font-weight:700;resize:none;display:block}
+.sheet textarea::placeholder{color:#6b6b62}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.chips button{flex:none;background:var(--card);border-radius:22px;padding:0 15px;font-weight:700;max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{background:var(--card);border-radius:18px;padding:10px 12px;margin-top:8px}
+.row.bad{outline:2px solid var(--warn)}
+.row>div{display:flex;align-items:center;gap:8px}
+.row .name{flex:1;font-weight:900;font-size:17px;line-height:1.2}.row .name small{display:block;font-weight:700}
+.row .field{background:var(--up)}.hit{display:block;width:100%;padding:8px 4px;border-bottom:1px solid var(--up);line-height:1.25}.hit small{display:block}
+.note{background:#3a1717;border-radius:16px;padding:12px 14px;margin-top:14px}
+.prot{position:relative}.prot::after{content:"";position:absolute;left:60%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.mon{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}.mon h2{margin:0}
+details summary{font-size:19px;font-weight:900;min-height:44px;margin-top:20px;cursor:pointer;align-content:center}
+.step{display:flex;align-items:center;background:var(--up);border-radius:22px}.step button{width:44px;text-align:center;font-size:22px;font-weight:900}
+.step span{min-width:66px;text-align:center;font-weight:800;font-size:15px}
+.g{width:74px;min-height:44px;border:0;border-radius:12px;background:var(--up);text-align:right;padding:0 10px}
+.tot{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin:16px 0;font-size:14px}.tot b{display:block;font-size:20px;font-weight:900}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0}.set input[type=number]{width:110px;text-align:right}
+.set input[type=checkbox]{width:26px;height:26px;accent-color:var(--fat)}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:var(--ink);color:#111;border-radius:16px;padding:8px 16px;gap:14px;line-height:1.3;display:flex;justify-content:space-between;align-items:center;font-weight:800;z-index:9;min-height:52px}
+.toast[hidden]{display:none}.toast button{flex:none;text-decoration:underline;font-weight:900}
+.widget{background:#0b0c0d;border:1px solid #2b2e31;border-radius:24px;aspect-ratio:338/158;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;width:100%;max-width:364px}
+.widget .four b{font-size:15px}.widget .four .ring{width:56px;margin:auto}.widget .four small{font-size:12px;margin-top:2px}
+.widget .gs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:12px;font-weight:800}
+.widget .gs span{display:flex;justify-content:space-between;margin-bottom:3px}.widget .bar{height:6px}
+aside p{margin-top:16px;color:var(--dim);max-width:36ch}
+@media(max-width:370px){.big{width:132px}.big b{font-size:31px}.hero{gap:12px}.gap{grid-template-columns:90px 1fr 88px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="stage">
+ <aside><h2>Your medium widget</h2><div id="wside"></div><p>It updates as you log in the app. On your iPhone, tapping the microphone starts dictation and tapping anywhere else opens the app.</p></aside>
+ <div class="phone"><main id="view"></main>
+  <nav aria-label="Sections" id="nav"></nav>
+  <div class="shade" id="shade" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="live" id="live" aria-live="polite" hidden></div>
+ </div>
+</div>
+<script>self.BOOT=null;self.OUT=[]</script>
+<script src="foods.js"></script>
+<script>
+/*APP*/
+</script></body></html>
